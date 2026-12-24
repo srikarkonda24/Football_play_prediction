@@ -1,0 +1,51 @@
+# Performance Benchmarks
+
+## V0.1 - Baseline Video Processing Pipeline
+
+Date: December 24, 2026
+
+### Environment
+- OS: Windows 11
+- RAM: 32 GB
+- GPU: Intel Arc Graphics
+- Python: 3.12.4
+- OpenCV: 5.1.0
+- NumPy: 2.5.5
+
+### Input
+- Video: play_01.mp4
+- Resolution: 1920 x 1080
+- Duration: 17.27 seconds
+- Source FPS: 30
+- Total Frames: 518
+
+### Results
+
+| Metric | Result |
+|--------|--------|
+| Execution Time | 6.41 seconds |
+| Processing FPS | 80.87 |
+| Average Frame Time | 12.37 ms |
+| Real-Time Processing Factor | 2.70x |
+| Decoded Frame Size | 6.22 MB |
+
+### Architecture
+- Modular video reader, processor and writer.
+- Frame-by-frame streaming architecture.
+- Constant application-level frame storage at fixed resolution.
+- MPEG-4 video encoding.
+
+### Validation
+- All 518 input frames processed.
+- Frame counter successfully rendered.
+- Normal playback confirmed in Windows Media Player.
+
+### Benchmark Scope
+Single-run baseline including video decoding, frame counter
+rendering and video encoding. No ML inference included.
+
+### Future Optimization Opportunities
+- Benchmark 720p versus 1080p processing.
+- Investigate hardware acceleration.
+- Evaluate alternative video codecs.
+- Profile individual pipeline components.
