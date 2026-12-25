@@ -12,7 +12,7 @@ from pathlib import Path
 def main():
 
     # Change this variable to test different plays.
-    play_name = "play_02"
+    play_name = "play_03"
 
     input_path = f"data/raw/{play_name}.mp4"
     output_path = f"data/processed/{play_name}_processed.mp4"
