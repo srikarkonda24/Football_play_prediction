@@ -1,0 +1,384 @@
+{
+    "image": "frame_0191.png",
+    "width": 1920,
+    "height": 1080,
+    "player_count": 22,
+    "boxes": [
+        [
+            619,
+            554,
+            678,
+            665
+        ],
+        [
+            663,
+            546,
+            703,
+            613
+        ],
+        [
+            671,
+            513,
+            733,
+            572
+        ],
+        [
+            664,
+            484,
+            724,
+            537
+        ],
+        [
+            663,
+            455,
+            715,
+            500
+        ],
+        [
+            634,
+            263,
+            700,
+            368
+        ],
+        [
+            712,
+            55,
+            784,
+            267
+        ],
+        [
+            402,
+            521,
+            438,
+            642
+        ],
+        [
+            442,
+            476,
+            472,
+            604
+        ],
+        [
+            462,
+            457,
+            507,
+            543
+        ],
+        [
+            529,
+            778,
+            611,
+            894
+        ],
+        [
+            1052,
+            776,
+            1104,
+            899
+        ],
+        [
+            1518,
+            606,
+            1565,
+            733
+        ],
+        [
+            1344,
+            318,
+            1400,
+            407
+        ],
+        [
+            954,
+            551,
+            1008,
+            662
+        ],
+        [
+            944,
+            456,
+            999,
+            552
+        ],
+        [
+            922,
+            311,
+            969,
+            419
+        ],
+        [
+            811,
+            427,
+            897,
+            496
+        ],
+        [
+            781,
+            512,
+            865,
+            591
+        ],
+        [
+            762,
+            588,
+            852,
+            667
+        ],
+        [
+            715,
+            632,
+            793,
+            731
+        ],
+        [
+            1166,
+            172,
+            1211,
+            265
+        ]
+    ],
+    "players": [
+        {
+            "id": 1,
+            "bbox": [
+                619,
+                554,
+                678,
+                665
+            ],
+            "mask": "masks/frame_0191/player_01.png",
+            "pixel_area": 3788
+        },
+        {
+            "id": 2,
+            "bbox": [
+                663,
+                546,
+                703,
+                613
+            ],
+            "mask": "masks/frame_0191/player_02.png",
+            "pixel_area": 1581
+        },
+        {
+            "id": 3,
+            "bbox": [
+                671,
+                513,
+                733,
+                572
+            ],
+            "mask": "masks/frame_0191/player_03.png",
+            "pixel_area": 1440
+        },
+        {
+            "id": 4,
+            "bbox": [
+                664,
+                484,
+                724,
+                537
+            ],
+            "mask": "masks/frame_0191/player_04.png",
+            "pixel_area": 1810
+        },
+        {
+            "id": 5,
+            "bbox": [
+                663,
+                455,
+                715,
+                500
+            ],
+            "mask": "masks/frame_0191/player_05.png",
+            "pixel_area": 1349
+        },
+        {
+            "id": 6,
+            "bbox": [
+                634,
+                263,
+                700,
+                368
+            ],
+            "mask": "masks/frame_0191/player_06.png",
+            "pixel_area": 2961
+        },
+        {
+            "id": 7,
+            "bbox": [
+                712,
+                55,
+                784,
+                267
+            ],
+            "mask": "masks/frame_0191/player_07.png",
+            "pixel_area": 2371
+        },
+        {
+            "id": 8,
+            "bbox": [
+                402,
+                521,
+                438,
+                642
+            ],
+            "mask": "masks/frame_0191/player_08.png",
+            "pixel_area": 2843
+        },
+        {
+            "id": 9,
+            "bbox": [
+                442,
+                476,
+                472,
+                604
+            ],
+            "mask": "masks/frame_0191/player_09.png",
+            "pixel_area": 2089
+        },
+        {
+            "id": 10,
+            "bbox": [
+                462,
+                457,
+                507,
+                543
+            ],
+            "mask": "masks/frame_0191/player_10.png",
+            "pixel_area": 1958
+        },
+        {
+            "id": 11,
+            "bbox": [
+                529,
+                778,
+                611,
+                894
+            ],
+            "mask": "masks/frame_0191/player_11.png",
+            "pixel_area": 3523
+        },
+        {
+            "id": 12,
+            "bbox": [
+                1052,
+                776,
+                1104,
+                899
+            ],
+            "mask": "masks/frame_0191/player_12.png",
+            "pixel_area": 3089
+        },
+        {
+            "id": 13,
+            "bbox": [
+                1518,
+                606,
+                1565,
+                733
+            ],
+            "mask": "masks/frame_0191/player_13.png",
+            "pixel_area": 3759
+        },
+        {
+            "id": 14,
+            "bbox": [
+                1344,
+                318,
+                1400,
+                407
+            ],
+            "mask": "masks/frame_0191/player_14.png",
+            "pixel_area": 2617
+        },
+        {
+            "id": 15,
+            "bbox": [
+                954,
+                551,
+                1008,
+                662
+            ],
+            "mask": "masks/frame_0191/player_15.png",
+            "pixel_area": 3048
+        },
+        {
+            "id": 16,
+            "bbox": [
+                944,
+                456,
+                999,
+                552
+            ],
+            "mask": "masks/frame_0191/player_16.png",
+            "pixel_area": 2532
+        },
+        {
+            "id": 17,
+            "bbox": [
+                922,
+                311,
+                969,
+                419
+            ],
+            "mask": "masks/frame_0191/player_17.png",
+            "pixel_area": 2599
+        },
+        {
+            "id": 18,
+            "bbox": [
+                811,
+                427,
+                897,
+                496
+            ],
+            "mask": "masks/frame_0191/player_18.png",
+            "pixel_area": 3653
+        },
+        {
+            "id": 19,
+            "bbox": [
+                781,
+                512,
+                865,
+                591
+            ],
+            "mask": "masks/frame_0191/player_19.png",
+            "pixel_area": 3789
+        },
+        {
+            "id": 20,
+            "bbox": [
+                762,
+                588,
+                852,
+                667
+            ],
+            "mask": "masks/frame_0191/player_20.png",
+            "pixel_area": 3961
+        },
+        {
+            "id": 21,
+            "bbox": [
+                715,
+                632,
+                793,
+                731
+            ],
+            "mask": "masks/frame_0191/player_21.png",
+            "pixel_area": 3910
+        },
+        {
+            "id": 22,
+            "bbox": [
+                1166,
+                172,
+                1211,
+                265
+            ],
+            "mask": "masks/frame_0191/player_22.png",
+            "pixel_area": 2334
+        }
+    ]
+}
