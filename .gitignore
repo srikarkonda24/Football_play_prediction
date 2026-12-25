@@ -1,6 +1,9 @@
-.venv/
 __pycache__/
 *.pyc
+.venv/
+venv/
 .env
-data/raw/*
-data/processed/*
+*.mp4
+*.pt
+*.onnx
+outputs/
