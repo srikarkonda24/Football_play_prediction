@@ -1,0 +1,17 @@
+{
+  "model": "yolo11s.pt",
+  "imgsz": 1280,
+  "confidence": 0.05,
+  "device": "cpu",
+  "source_frames": 212,
+  "source_duration_s": 7.07,
+  "sampled_frames": 26,
+  "frames_with_candidates": 18,
+  "candidate_coverage_percent": 69.23,
+  "visible_ball_test_frames": 4,
+  "visible_ball_hits": 0,
+  "visible_ball_hit_rate_percent": 0.0,
+  "match_radius_px": 20,
+  "mean_prediction_ms": 612.58,
+  "runtime_s": 18.39
+}

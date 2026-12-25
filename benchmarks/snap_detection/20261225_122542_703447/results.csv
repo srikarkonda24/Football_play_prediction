@@ -1,0 +1,11 @@
+mode,frame,candidates,nearest_error_px,hit,prediction_ms
+full,70,11,114.05,0,677.84
+backfield,70,0,,0,520.86
+full,72,12,121.28,0,653.78
+backfield,72,0,,0,511.12
+full,74,13,132.54,0,622.44
+backfield,74,2,1.47,1,599.81
+full,76,12,148.54,0,663.54
+backfield,76,0,,0,631.46
+full,78,11,213.52,0,685.16
+backfield,78,2,193.98,0,516.82
