@@ -1,10 +1,17 @@
+
+# Package entry-point compatibility (direct invocation and python -m).
+if not __package__:
+    import sys as _sys
+    from pathlib import Path as _Path
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
+
 # Purpose: Coordinate the video processing pipeline
 # Algorithm: Read frame -> process frame -> write frame -> repeat
 # Measure total execution time, throughput and average frame time
 
-from video_reader import VideoReader
-from video_writer import VideoWriter
-from frame_processor import FrameProcessor
+from src.utils.video_reader import VideoReader
+from src.utils.video_writer import VideoWriter
+from src.utils.frame_processor import FrameProcessor
 from time import perf_counter
 from pathlib import Path
 
