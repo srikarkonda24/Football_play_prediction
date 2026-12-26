@@ -1,0 +1,39 @@
+{
+  "labeled_observations": 62,
+  "unknown_labels": 16,
+  "labeled_players": 44,
+  "labeled_referees": 2,
+  "labeled_other": 0,
+  "assigned_players": 41,
+  "correct_players": 22,
+  "cluster_to_team": {
+    "0": "B",
+    "1": "A"
+  },
+  "team_accuracy_percent": 50.0,
+  "assigned_only_accuracy_percent": 53.66,
+  "team_coverage_percent": 93.18,
+  "referees_assigned_team": 2,
+  "others_assigned_team": 0,
+  "referee_precision_percent": 0.0,
+  "referee_recall_percent": 0.0,
+  "referee_true_positives": 0,
+  "referee_predictions": 2,
+  "active_players_filtered": 2,
+  "nonplayers_filtered": 0,
+  "experiment": "B",
+  "source_sha256": "67e49e2725b8655fed48168ab614b5580136196cbbf3fbba1131d5a8b3cd9bba",
+  "cache_sha256": "d64ebbf92e107a01858f180c2708f60b1c4a279a33cd3bfcaf8906e6c7c7162e",
+  "sampled_frames": [
+    33,
+    97,
+    162,
+    227,
+    291
+  ],
+  "classification_seconds": 1.488,
+  "classified_track_ids": 70,
+  "filtered_track_ids": 9,
+  "baseline_source_sha256": "755c05158b5707e14f771dac089ab49ec387bec6535204279ff156761f99fa1c",
+  "note": "Experimental fixed heuristics. Roles are guesses. No evaluation labels used for inference. Geometry reused. Timing includes both video passes, not prior calibration."
+}

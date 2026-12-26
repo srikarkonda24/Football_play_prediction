@@ -1,5 +1,7 @@
+
 # Purpose: Reconstruct missing football possession
-# using past and future possession observations
+# using past and future possession observations,
+# persistent possession hypotheses,
 # and cached player trajectories.
 
 import csv
@@ -22,8 +24,12 @@ SOURCE_HASH = (
 )
 
 
+# ==================================
+# CONFIGURATION
+# ==================================
+
 # Manually inspected possession observations.
-# Format: frame number -> player track ID.
+# Frame number -> player track ID.
 # Track IDs are not jersey numbers.
 
 ANCHORS = {
@@ -34,8 +40,8 @@ ANCHORS = {
 }
 
 
-# Separate manually inspected evaluation frames.
-# These are not provided to the inference algorithm.
+# Separate evaluation observations.
+# These are NOT provided to the inference algorithm.
 
 CHECKS = {
     88: 11,
@@ -43,11 +49,30 @@ CHECKS = {
 }
 
 
-# Maximum duration of a possession gap
-# that we are willing to reconstruct.
+# Maximum duration of interpolation
+# between two matching observations.
 
 MAX_GAP_SECONDS = 0.5
 
+
+# Maximum duration that possession can persist
+# after the final confirmed observation.
+
+MAX_PERSISTENCE_SECONDS = 2.0
+
+
+# Visualization colors (OpenCV BGR).
+
+COLORS = {
+    "manual anchor": (0, 220, 0),
+    "inferred": (0, 220, 255),
+    "persistent hypothesis": (0, 140, 255)
+}
+
+
+# ==================================
+# POSSESSION INFERENCE ENGINE
+# ==================================
 
 def infer_possession(
     tracks,
@@ -57,9 +82,23 @@ def infer_possession(
 
     states = {}
 
-    # Initialize known possession observations.
+    if not anchors:
+        return states
+
+    if fps <= 0:
+        raise ValueError("Invalid FPS")
+
+    # ----------------------------------
+    # STEP 1: Initialize known possession
+    # ----------------------------------
 
     for frame, identity in anchors.items():
+
+        if not 1 <= frame <= len(tracks):
+
+            raise RuntimeError(
+                f"Anchor frame {frame} is out of range"
+            )
 
         if identity not in tracks[frame - 1]:
 
@@ -77,21 +116,21 @@ def infer_possession(
         anchors.items()
     )
 
-    # Examine each pair of consecutive
-    # known possession observations.
+    # ----------------------------------
+    # STEP 2: Reconstruct possession gaps
+    # ----------------------------------
 
     for (
         (first, player_a),
         (last, player_b)
     ) in zip(ordered, ordered[1:]):
 
-        # Do not assume uninterrupted possession
-        # when the observed ball carrier changes.
+        # A possession transition occurred
+        # somewhere between these observations.
+        # Do not invent the transition frame.
 
         if player_a != player_b:
             continue
-
-        # Do not reconstruct excessively long gaps.
 
         gap_seconds = (
             (last - first) / fps
@@ -100,8 +139,7 @@ def infer_possession(
         if gap_seconds > MAX_GAP_SECONDS:
             continue
 
-        # Ensure the player was continuously
-        # tracked throughout the interval.
+        # Verify continuous player tracking.
 
         continuous_tracking = all(
 
@@ -117,8 +155,8 @@ def infer_possession(
         if not continuous_tracking:
             continue
 
-        # Infer that possession most likely
-        # remained with the same player.
+        # Reconstruct missing possession
+        # between matching observations.
 
         for n in range(
             first + 1,
@@ -130,8 +168,77 @@ def infer_possession(
                 "inferred"
             )
 
+    # ----------------------------------
+    # STEP 3: Forward possession persistence
+    # ----------------------------------
+
+    last_frame, carrier_id = ordered[-1]
+
+    max_persistence_frames = int(
+        fps * MAX_PERSISTENCE_SECONDS
+    )
+
+    end_frame = min(
+
+        len(tracks),
+
+        last_frame + max_persistence_frames
+
+    )
+
+    print(
+        f"\nStarting possession persistence:"
+    )
+
+    print(
+        f"Last confirmed frame: {last_frame}"
+    )
+
+    print(
+        f"Last confirmed carrier: ID {carrier_id}"
+    )
+
+    print(
+        f"Maximum persistence frame: {end_frame}"
+    )
+
+    persistent_frames = 0
+
+    for n in range(
+        last_frame + 1,
+        end_frame + 1
+    ):
+
+        # The football does not need to be visible.
+        # We only require the existing carrier
+        # to remain continuously tracked.
+
+        if carrier_id not in tracks[n - 1]:
+
+            print(
+                f"Carrier tracking lost at frame {n}"
+            )
+
+            break
+
+        states[n] = (
+            carrier_id,
+            "persistent hypothesis"
+        )
+
+        persistent_frames += 1
+
+    print(
+        f"Persistent frames generated: "
+        f"{persistent_frames}"
+    )
+
     return states
 
+
+# ==================================
+# MAIN PIPELINE
+# ==================================
 
 def main():
 
@@ -156,12 +263,15 @@ def main():
 
     writer = None
 
+    # Separate V2 outputs preserve
+    # the original V1 benchmark.
+
     output = Path(
-        "data/processed/play_03_possession_test.mp4"
+        "data/processed/play_03_possession_v2.mp4"
     )
 
     csv_path = Path(
-        "benchmarks/play_03_possession_gap.csv"
+        "benchmarks/play_03_possession_v2.csv"
     )
 
     output.parent.mkdir(
@@ -174,7 +284,9 @@ def main():
         exist_ok=True
     )
 
-    print("\n--- Possession Estimation V1 ---")
+    print(
+        "\n--- Possession Estimation V2 ---"
+    )
 
     try:
 
@@ -236,6 +348,12 @@ def main():
 
         ]
 
+        if len(tracks) != frame_count:
+
+            raise RuntimeError(
+                "Tracking cache frame count mismatch"
+            )
+
         print(
             f"Loaded {len(tracks)} cached frames"
         )
@@ -251,7 +369,7 @@ def main():
         )
 
         print(
-            "Possession inference complete."
+            "\nPossession inference complete."
         )
 
         writer = cv2.VideoWriter(
@@ -270,7 +388,7 @@ def main():
         rows = []
 
         # ==================================
-        # PASS 3: Visualize inferred possession
+        # PASS 3: Visualize possession
         # ==================================
 
         for frame_number in range(
@@ -321,18 +439,7 @@ def main():
                     y1 + 0.4 * (y2 - y1)
                 )
 
-                # Green: manually identified possession.
-                # Yellow: inferred possession.
-
-                color = (
-
-                    (0, 220, 0)
-
-                    if state == "manual anchor"
-
-                    else (0, 220, 255)
-
-                )
+                color = COLORS[state]
 
                 cv2.rectangle(
                     frame,
@@ -350,65 +457,103 @@ def main():
                     2
                 )
 
-            # Display possession status.
-
-            if identity is not None:
-
-                caption = (
-
-                    f"Frame {frame_number} | "
-
-                    f"ID {identity} | "
-
-                    f"{state} (player proxy)"
-
+                cv2.putText(
+                    frame,
+                    f"ID {identity}",
+                    (x1, max(20, y1 - 10)),
+                    cv2.FONT_HERSHEY_SIMPLEX,
+                    0.7,
+                    color,
+                    2,
+                    cv2.LINE_AA
                 )
 
-            else:
-
-                caption = (
-
-                    f"Frame {frame_number} | "
-
-                    "Possession unknown"
-
-                )
-
-            cv2.rectangle(
-                frame,
-                (95, 75),
-                (1250, 135),
-                (30, 30, 30),
-                -1
-            )
-
-            cv2.putText(
-                frame,
-                caption,
-                (110, 115),
-                cv2.FONT_HERSHEY_SIMPLEX,
-                1,
-                (255, 255, 255),
-                2,
-                cv2.LINE_AA
-            )
+            # Resize before drawing the status panel.
 
             resized = cv2.resize(
                 frame,
                 (960, 540)
             )
 
+            # ==================================
+            # POSSESSION STATUS PANEL
+            # ==================================
+
+            cv2.rectangle(
+                resized,
+                (15, 15),
+                (945, 110),
+                (30, 30, 30),
+                -1
+            )
+
+            timestamp = (
+                (frame_number - 1) / fps
+            )
+
+            cv2.putText(
+                resized,
+                f"Frame {frame_number} | "
+                f"Time {timestamp:.2f}s",
+                (30, 40),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.65,
+                (255, 255, 255),
+                2,
+                cv2.LINE_AA
+            )
+
+            if identity is not None:
+
+                caption = (
+                    f"Ball carrier: ID {identity}"
+                )
+
+                status_color = COLORS[state]
+
+            else:
+
+                caption = (
+                    "Ball carrier: Unknown"
+                )
+
+                status_color = (
+                    200, 200, 200
+                )
+
+            cv2.putText(
+                resized,
+                caption,
+                (30, 68),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.7,
+                status_color,
+                2,
+                cv2.LINE_AA
+            )
+
+            cv2.putText(
+                resized,
+                f"State: {state}",
+                (30, 95),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.65,
+                status_color,
+                2,
+                cv2.LINE_AA
+            )
+
             writer.write(resized)
 
-            # Record possession estimation results.
+            # ==================================
+            # RECORD FRAME RESULTS
+            # ==================================
 
             rows.append({
 
                 "frame": frame_number,
 
-                "time_s": (
-                    (frame_number - 1) / fps
-                ),
+                "time_s": timestamp,
 
                 "track_id": (
 
@@ -436,7 +581,9 @@ def main():
 
             writer.release()
 
-    # Export per-frame possession results.
+    # ==================================
+    # EXPORT CSV
+    # ==================================
 
     with csv_path.open(
         "w",
@@ -453,7 +600,9 @@ def main():
 
         csv_writer.writerows(rows)
 
-    # Calculate benchmark metrics.
+    # ==================================
+    # BENCHMARK METRICS
+    # ==================================
 
     counts = Counter(
 
@@ -463,7 +612,21 @@ def main():
 
     )
 
-    # Evaluate separately inspected frames.
+    known_frames = (
+
+        counts["manual anchor"]
+
+        + counts["inferred"]
+
+        + counts["persistent hypothesis"]
+
+    )
+
+    possession_coverage = (
+        known_frames / frame_count
+    ) * 100
+
+    # Evaluate held-out observations.
 
     hits = sum(
 
@@ -476,9 +639,36 @@ def main():
 
     )
 
+    # Evaluate persistence separately when
+    # held-out observations are available.
+
+    persistence_checks = {
+
+        frame: identity
+
+        for frame, identity in CHECKS.items()
+
+        if frame > max(ANCHORS)
+
+    }
+
+    persistence_hits = sum(
+
+        states.get(
+            frame,
+            (None, "")
+        )[0] == identity
+
+        for frame, identity
+        in persistence_checks.items()
+
+    )
+
     runtime = perf_counter() - start
 
-    print("\n--- Possession Gap Reconstruction ---")
+    print(
+        "\n--- Possession Estimation V2 Results ---"
+    )
 
     print(
         f"Original duration: "
@@ -495,8 +685,13 @@ def main():
     )
 
     print(
-        f"Inferred frames: "
+        f"Interpolated frames: "
         f"{counts['inferred']}"
+    )
+
+    print(
+        f"Persistent frames: "
+        f"{counts['persistent hypothesis']}"
     )
 
     print(
@@ -505,9 +700,29 @@ def main():
     )
 
     print(
+        f"Possession coverage: "
+        f"{possession_coverage:.2f}%"
+    )
+
+    print(
         f"Held-out manual sanity checks: "
         f"{hits}/{len(CHECKS)}"
     )
+
+    if persistence_checks:
+
+        print(
+            f"Persistence sanity checks: "
+            f"{persistence_hits}/"
+            f"{len(persistence_checks)}"
+        )
+
+    else:
+
+        print(
+            "Persistence accuracy: Not evaluated "
+            "(no held-out checks after final anchor)"
+        )
 
     print(
         f"Runtime: {runtime:.2f}s"

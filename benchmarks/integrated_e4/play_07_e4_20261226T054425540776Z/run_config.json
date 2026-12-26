@@ -1,0 +1,8 @@
+{
+  "video": "C:\\Users\\srika\\Downloads\\Football-AI\\data\\raw\\play_07.mp4",
+  "classifier": "e4",
+  "cache": "data\\cache\\play_07_edf3d41b8741dc059413.json",
+  "reuse_geometry": true,
+  "team_stride": 0,
+  "utc": "20261226T054425540776Z"
+}

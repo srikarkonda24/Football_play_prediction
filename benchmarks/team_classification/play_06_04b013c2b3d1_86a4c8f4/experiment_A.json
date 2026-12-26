@@ -1,0 +1,34 @@
+{
+  "labeled_observations": 100,
+  "unknown_labels": 5,
+  "labeled_players": 65,
+  "labeled_referees": 6,
+  "labeled_other": 24,
+  "assigned_players": 60,
+  "correct_players": 33,
+  "cluster_to_team": {
+    "0": "A",
+    "1": "B"
+  },
+  "team_accuracy_percent": 50.77,
+  "assigned_only_accuracy_percent": 55.0,
+  "team_coverage_percent": 92.31,
+  "referees_assigned_team": 6,
+  "others_assigned_team": 24,
+  "referee_precision_percent": null,
+  "referee_recall_percent": 0.0,
+  "experiment": "A",
+  "source_sha256": "04b013c2b3d15d35f7e5b8aaed4d989a3853ee040deb5adf17073626759663ac",
+  "cache_sha256": "86a4c8f437b4f8b427921f15b0e2f1992ad3618c0585e1a53b3b271f641a5a8f",
+  "sampled_frames": [
+    35,
+    103,
+    171,
+    239,
+    307
+  ],
+  "classification_seconds": 3.989,
+  "classified_track_ids": 100,
+  "baseline_source_sha256": "755c05158b5707e14f771dac089ab49ec387bec6535204279ff156761f99fa1c",
+  "note": "Conditional on sampled cached detections. No referee predictor. Unknown human labels excluded from class metrics. Team labels aligned once per clip."
+}
